@@ -1,7 +1,4 @@
-from kloudkit.testshed.docker.decorators import shed_env
-from python_on_whales import DockerException
-
-import pytest
+from kloudkit.testshed import shed_env
 
 
 def test_queue_connection_skipped_by_default(shed):
@@ -29,7 +26,7 @@ def test_queue_connection_succeeds(docker_sidecar, shed_deferred):
   KLOUDKIT_TEST_TIMEOUT=1,
 )
 def test_queue_connection_fails_without_queue(shed_deferred):
-  with pytest.raises(
-    DockerException, match="Queue connection failed after 1s."
-  ):
-    shed_deferred(detach=False)
+  result = shed_deferred(detach=False, check=False)
+
+  assert not result.ok
+  assert "Queue connection failed after 1s." in result.output

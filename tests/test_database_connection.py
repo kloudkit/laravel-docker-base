@@ -1,7 +1,4 @@
-from kloudkit.testshed.docker.decorators import shed_env
-from python_on_whales import DockerException
-
-import pytest
+from kloudkit.testshed import shed_env
 
 
 def test_database_connection_skipped_by_default(shed):
@@ -39,7 +36,7 @@ def test_database_connection_succeeds(docker_sidecar, shed_deferred):
   KLOUDKIT_TEST_TIMEOUT=1,
 )
 def test_database_connection_fails_without_database(shed_deferred):
-  with pytest.raises(
-    DockerException, match="Database connection failed after 1s."
-  ):
-    shed_deferred(detach=False)
+  result = shed_deferred(detach=False, check=False)
+
+  assert not result.ok
+  assert "Database connection failed after 1s." in result.output

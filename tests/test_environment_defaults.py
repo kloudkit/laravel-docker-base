@@ -30,6 +30,4 @@ def test_connection_tests_skipped(shed):
 
 
 def test_http_endpoint_available(shed):
-  command = "curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/"
-
-  assert shed.execute(command) == "200"
+  assert shed.http_status("http://localhost:8000/") == 200

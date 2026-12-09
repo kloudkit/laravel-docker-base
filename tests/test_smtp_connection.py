@@ -1,7 +1,4 @@
-from kloudkit.testshed.docker.decorators import shed_env
-from python_on_whales import DockerException
-
-import pytest
+from kloudkit.testshed import shed_env
 
 
 def test_smtp_connection_skipped_by_default(shed):
@@ -30,5 +27,7 @@ def test_smtp_connection_succeeds(docker_sidecar, shed_deferred):
   KLOUDKIT_TEST_TIMEOUT=1,
 )
 def test_smtp_connection_fails_without_smtp(shed_deferred):
-  with pytest.raises(DockerException, match="Smtp connection failed after 1s."):
-    shed_deferred(detach=False)
+  result = shed_deferred(detach=False, check=False)
+
+  assert not result.ok
+  assert "Smtp connection failed after 1s." in result.output
