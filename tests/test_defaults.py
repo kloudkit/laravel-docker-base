@@ -45,11 +45,11 @@ def test_php_extensions_loaded(shed, extension):
 
 @pytest.mark.parametrize(("setting", "expected"), INI_SETTINGS.items())
 def test_php_ini_settings(shed, setting, expected):
-  assert shed.execute.bash(f"php -r 'echo ini_get(\"{setting}\");'") == expected
+  assert shed.execute(f"php -r 'echo ini_get(\"{setting}\");'") == expected
 
 
 def test_php_ini_expose_php_off(shed):
-  assert shed.execute.bash("php -r 'echo ini_get(\"expose_php\");'") in (
+  assert shed.execute("php -r 'echo ini_get(\"expose_php\");'") in (
     "",
     "Off",
     "0",

@@ -2,7 +2,7 @@
 name = "laravel-docker-base-tests"
 version = "0.0.0"
 requires-python = ">=3.11"
-dependencies = ["testshed>=0.1.0"]
+dependencies = ["testshed>=0.2.0"]
 
 [tool.pytest.ini_options]
 addopts = "--shed --shed-image=laravel-docker-base:tests --shed-build-context=.. --shed-stubs-dir=stubs --shed-container-logs"

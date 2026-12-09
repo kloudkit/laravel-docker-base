@@ -283,9 +283,6 @@ dependencies = [
     { name = "testshed" },
 ]
 
-[package.metadata]
-requires-dist = [{ name = "testshed", specifier = ">=0.1.0" }]
-
 [[package]]
 name = "packaging"
 version = "26.3"
@@ -599,7 +596,7 @@ wheels = [
 
 [[package]]
 name = "testshed"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "playwright" },
@@ -608,9 +605,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/dd/dc/8f5c7fae5fecdfc206b5e31bf5c89372f2116dc776e825d87f9481af343c/testshed-0.1.0.tar.gz", hash = "sha256:ecf42296688cdd41fba59975029aa7a07eea6b6c009025c1e314c2ed1d839e2f", size = 22928, upload-time = "2026-12-02T07:59:34.316Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1a/91/0a7d6d950514daabf544244074ee3a946657ce9436b7c51f9be37b6cc6b6/testshed-0.2.0.tar.gz", hash = "sha256:fb4fb199a9c76c2bb8436ad7d221635d288c183e833f0db20b52e01934b92eb9", size = 22571, upload-time = "2026-12-09T08:08:51.177Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/17/b8655f03351ec5a887e077c16df5547bfeca01f8033671c869ed19e0a7e3/testshed-0.1.0-py3-none-any.whl", hash = "sha256:324fb02abbdcb784b49754bd40d9bc7971ae0d56ffc72c535ad53662239f5a24", size = 35058, upload-time = "2026-12-02T07:59:33.103Z" },
+    { url = "https://files.pythonhosted.org/packages/47/66/26ba4ad70a1201e1cb1b437a596d27e2dce7e5ba407b8f190706e0b4a485/testshed-0.2.0-py3-none-any.whl", hash = "sha256:31b1e35e2c3db90d74a83919966a2841eb967b1a3d75537b35a1acaf5cbe164a", size = 34259, upload-time = "2026-12-09T08:08:50.088Z" },
 ]
 
 [[package]]
